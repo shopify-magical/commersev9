@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: asean-marketplace-config
+  labels:
+    app: asean-marketplace
+data:
+  NODE_ENV: "production"
+  PORT: "18789"
+  HOSTNAME: "0.0.0.0"
+  NEXT_PUBLIC_API_URL: ""

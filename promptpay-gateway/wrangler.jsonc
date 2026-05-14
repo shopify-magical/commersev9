@@ -1,0 +1,7 @@
+{
+  "name": "asean-promptpay",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-04-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "account_id": "a590104b82de5e0921ec36b4008cdaea"
+}

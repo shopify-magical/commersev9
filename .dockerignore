@@ -1,0 +1,17 @@
+.next
+.git
+.gitignore
+node_modules
+npm-debug.log
+README.md
+AGENTS.md
+CLAUDE.md
+.next
+worker
+api
+.eslintrc
+.prettierrc
+tsconfig.tsbuildinfo
+*.md
+.DS_Store
+coverage

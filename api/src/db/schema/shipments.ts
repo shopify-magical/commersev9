@@ -1,0 +1,45 @@
+import { pgTable, text, timestamp, real, foreignKey } from 'drizzle-orm/pg-core'
+import { createId } from '../utils'
+import { orders } from './orders'
+import { carriers } from './carriers'
+
+export const shipments = pgTable('shipments', {
+  id: text('id').primaryKey().$defaultFn(createId).notNull(),
+  orderId: text('order_id'),
+  vendorId: text('vendor_id').default(''),
+  carrierId: text('carrier_id'),
+  serviceLevel: text('service_level').default(''),
+  trackingNumber: text('tracking_number').default(''),
+  status: text('status').notNull().default('pending'),
+  senderName: text('sender_name').default(''),
+  senderAddress: text('sender_address').default(''),
+  senderPhone: text('sender_phone').default(''),
+  senderCountry: text('sender_country').default('TH'),
+  recipientName: text('recipient_name').default(''),
+  recipientAddress: text('recipient_address').default(''),
+  recipientPhone: text('recipient_phone').default(''),
+  recipientCountry: text('recipient_country').default(''),
+  recipientProvince: text('recipient_province').default(''),
+  recipientCity: text('recipient_city').default(''),
+  recipientPostalCode: text('recipient_postal_code').default(''),
+  packageDescription: text('package_description').default(''),
+  packageWeightKg: real('package_weight_kg').default(0),
+  packageLengthCm: real('package_length_cm').default(0),
+  packageWidthCm: real('package_width_cm').default(0),
+  packageHeightCm: real('package_height_cm').default(0),
+  estimatedCost: real('estimated_cost').default(0),
+  actualCost: real('actual_cost').default(0),
+  currency: text('currency').default('THB'),
+  estimatedDeliveryDate: timestamp('estimated_delivery_date', { withTimezone: true }),
+  actualDeliveryDate: timestamp('actual_delivery_date', { withTimezone: true }),
+  pickedUpAt: timestamp('picked_up_at', { withTimezone: true }),
+  trackingEvents: text('tracking_events').default('[]'),
+  labelUrl: text('label_url').default(''),
+  waybillUrl: text('waybill_url').default(''),
+  metadata: text('metadata').default('{}'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }),
+}, (table) => [
+  foreignKey({ columns: [table.orderId], foreignColumns: [orders.id] }),
+  foreignKey({ columns: [table.carrierId], foreignColumns: [carriers.id] }),
+])

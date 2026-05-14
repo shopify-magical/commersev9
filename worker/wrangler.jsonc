@@ -1,0 +1,36 @@
+{
+  "name": "asean-marketplace-gateway",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-04-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "account_id": "a590104b82de5e0921ec36b4008cdaea",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "asean-marketplace-db",
+      "database_id": "962af0db-dcbd-49e9-b46b-6c0c411d11a8"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  "vectorize": [
+    {
+      "binding": "VECTOR_INDEX",
+      "index_name": "asi-memory-lattice"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "MEMORY_KV",
+      "id": "80107ec37331425db649125da6339c61"
+    }
+  ],
+  "env": {
+    "production": {
+      "routes": [
+        { "pattern": "api.aseanmarketplace.com", "custom_domain": true }
+      ]
+    }
+  }
+}

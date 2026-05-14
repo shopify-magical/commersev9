@@ -1,0 +1,606 @@
+openapi: "3.1.0"
+info:
+  title: ASEAN Marketplace API
+  description: API for the ASEAN Marketplace platform — multi-language e-commerce with PromptPay payments, AI agents, and security monitoring.
+  version: "1.0.0"
+  contact:
+    name: ASEAN Marketplace Team
+servers:
+  - url: http://localhost:18789
+    description: Local development
+  - url: https://asean-marketplace-gateway.system-a59.workers.dev
+    description: Cloudflare Worker gateway
+
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: auth_token
+  schemas:
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+    RegisterRequest:
+      type: object
+      required: [email, password, name]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 8
+        name:
+          type: string
+        country:
+          type: string
+        role:
+          type: string
+          enum: [buyer, vendor]
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+        email:
+          type: string
+        name:
+          type: string
+        role:
+          type: string
+        country:
+          type: string
+    Product:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        price:
+          type: number
+        currency:
+          type: string
+        image:
+          type: string
+        category:
+          type: string
+        vendorId:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+    ProductInput:
+      type: object
+      required: [name, price]
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        price:
+          type: number
+        currency:
+          type: string
+          default: THB
+        image:
+          type: string
+        category:
+          type: string
+    PromptPayGenerateRequest:
+      type: object
+      required: [amount]
+      properties:
+        amount:
+          type: number
+          minimum: 0.01
+        promptpayId:
+          type: string
+          description: Defaults to server-configured PromptPay ID
+    PromptPayGenerateResponse:
+      type: object
+      properties:
+        qrDataURL:
+          type: string
+          description: Base64 data URL of the QR code image
+        amount:
+          type: number
+        promptpayId:
+          type: string
+    ChatRequest:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+        agent:
+          type: string
+          enum: [unified, sales, support, security]
+          default: unified
+    Alert:
+      type: object
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+          enum: [info, warning, critical]
+        message:
+          type: string
+        source:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+    Metric:
+      type: object
+      properties:
+        name:
+          type: string
+        value:
+          type: number
+        unit:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+    Engine:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+          enum: [stopped, running, error, deploying]
+        config:
+          type: object
+        metrics:
+          type: object
+        createdAt:
+          type: string
+          format: date-time
+    EngineInput:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        config:
+          type: object
+    SitemapEntry:
+      type: object
+      properties:
+        path:
+          type: string
+        priority:
+          type: number
+        changefreq:
+          type: string
+          enum: [always, hourly, daily, weekly, monthly, yearly, never]
+        lastmod:
+          type: string
+          format: date-time
+    SitemapResponse:
+      type: object
+      properties:
+        xml:
+          type: string
+        entries:
+          type: array
+          items:
+            $ref: "#/components/schemas/SitemapEntry"
+
+paths:
+  /api/auth/login:
+    post:
+      tags: [Auth]
+      summary: Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Login successful, sets auth_token cookie
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user:
+                    $ref: "#/components/schemas/User"
+                  message:
+                    type: string
+        "401":
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /api/auth/register:
+    post:
+      tags: [Auth]
+      summary: Register
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterRequest"
+      responses:
+        "201":
+          description: Registration successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "400":
+          description: Validation error
+
+  /api/auth/logout:
+    post:
+      tags: [Auth]
+      summary: Logout
+      responses:
+        "200":
+          description: Logged out
+
+  /api/auth/forgot-password:
+    post:
+      tags: [Auth]
+      summary: Request password reset
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email:
+                  type: string
+                  format: email
+      responses:
+        "200":
+          description: Reset email sent
+
+  /api/auth/reset:
+    post:
+      tags: [Auth]
+      summary: Reset password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token, password]
+              properties:
+                token:
+                  type: string
+                password:
+                  type: string
+      responses:
+        "200":
+          description: Password reset successful
+
+  /api/products:
+    get:
+      tags: [Products]
+      summary: List products
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: minPrice
+          in: query
+          schema:
+            type: number
+        - name: maxPrice
+          in: query
+          schema:
+            type: number
+      responses:
+        "200":
+          description: Product list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+    post:
+      tags: [Products]
+      summary: Create product (vendor only)
+      security:
+        - cookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductInput"
+      responses:
+        "201":
+          description: Product created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+
+  /api/products/{id}:
+    get:
+      tags: [Products]
+      summary: Get product by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Product details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+    patch:
+      tags: [Products]
+      summary: Update product (vendor only)
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductInput"
+      responses:
+        "200":
+          description: Product updated
+    delete:
+      tags: [Products]
+      summary: Delete product (vendor only)
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Product deleted
+
+  /api/promptpay/generate:
+    post:
+      tags: [Payments]
+      summary: Generate PromptPay QR code
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PromptPayGenerateRequest"
+      responses:
+        "200":
+          description: QR code generated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PromptPayGenerateResponse"
+
+  /api/ai/chat:
+    post:
+      tags: [AI]
+      summary: Chat with AI agent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChatRequest"
+      responses:
+        "200":
+          description: SSE stream of agent response
+
+  /api/security/alerts:
+    get:
+      tags: [Security]
+      summary: Get security alerts
+      responses:
+        "200":
+          description: Security alerts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Alert"
+
+  /api/security/metrics:
+    get:
+      tags: [Security]
+      summary: Get security metrics
+      responses:
+        "200":
+          description: Security metrics
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Metric"
+
+  /api/engines:
+    get:
+      tags: [Engines]
+      summary: List engines
+      responses:
+        "200":
+          description: Engine list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Engine"
+    post:
+      tags: [Engines]
+      summary: Create engine
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EngineInput"
+      responses:
+        "201":
+          description: Engine created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Engine"
+
+  /api/engines/{id}:
+    get:
+      tags: [Engines]
+      summary: Get engine details
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Engine details
+    patch:
+      tags: [Engines]
+      summary: Update engine
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Engine updated
+    delete:
+      tags: [Engines]
+      summary: Delete engine
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Engine deleted
+
+  /api/engines/{id}/deploy:
+    post:
+      tags: [Engines]
+      summary: Deploy/start/stop/restart engine
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                action:
+                  type: string
+                  enum: [deploy, start, stop, restart]
+      responses:
+        "200":
+          description: Action executed
+
+  /api/sitemap:
+    get:
+      tags: [Sitemap]
+      summary: Get sitemap
+      parameters:
+        - name: format
+          in: query
+          schema:
+            type: string
+            enum: [xml, json]
+      responses:
+        "200":
+          description: Sitemap data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SitemapResponse"
+
+  /api/robots:
+    get:
+      tags: [Sitemap]
+      summary: Get robots.txt
+      responses:
+        "200":
+          description: Robots.txt content
+          content:
+            text/plain:
+              schema:
+                type: string
+
+  /api/ws:
+    get:
+      tags: [Realtime]
+      summary: SSE stream for real-time engine metrics
+      responses:
+        "200":
+          description: SSE event stream
+
+  /api/geo:
+    get:
+      tags: [Geo]
+      summary: Get geolocation data (via Worker proxy)
+      responses:
+        "200":
+          description: Geolocation data

@@ -1,0 +1,273 @@
+{
+  "collection": {
+    "title": "ThaiMarket Goods",
+    "source": "Shopify: alinda-decor.myshopify.com",
+    "importedAt": "2026-05-13T23:39:10.019Z"
+  },
+  "statistics": {
+    "totalProducts": 5,
+    "totalStock": 0,
+    "avgPrice": 41.4,
+    "currencies": [
+      "THB"
+    ],
+    "categories": [
+      "Handicrafts",
+      "Fashion",
+      "Bags & Accessories"
+    ],
+    "vendors": [
+      "Moody nebulas"
+    ]
+  },
+  "products": [
+    {
+      "id": "SHOP-10211109863720",
+      "vendorId": "Moody nebulas",
+      "vendorName": "Moody nebulas",
+      "name": "Knn.fve Rubber Keychain 0002",
+      "description": "KNN.FIVE RUBBER KEYCHAIN Color: Vanilla Burst",
+      "price": 30,
+      "currency": "THB",
+      "category": "Handicrafts",
+      "subCategory": "Default Title",
+      "stock": 0,
+      "originalPrice": 49,
+      "certified": false,
+      "attributes": {
+        "title": "Default Title"
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0743/6648/4776/files/2DST2PK5MCRJF3L7RXQHUTW5PHFPVB.png?v=1775363749",
+          "alt": "Knn.fve Rubber Keychain 0002",
+          "width": 1904,
+          "height": 1904
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0743/6648/4776/files/2SE263IWMW6N162KUYDNDBBPBEPRU7.png?v=1775363750",
+          "alt": "Knn.fve Rubber Keychain 0002",
+          "width": 1898,
+          "height": 1898
+        }
+      ],
+      "weight": null,
+      "weightUnit": "kilograms",
+      "sku": null,
+      "url": "https://alinda-decor.myshopify.com/products/knn-fve-rubber-keychain-0002",
+      "availableForSale": false,
+      "tags": [
+        "Knn.fve"
+      ],
+      "source": "shopify-alinda-decor",
+      "createdAt": "2026-05-13T23:39:09.997Z"
+    },
+    {
+      "id": "SHOP-10211109798184",
+      "vendorId": "Moody nebulas",
+      "vendorName": "Moody nebulas",
+      "name": "Hotel California Shirt",
+      "description": "Hotel California ShirtColor: S. Monica Sunrise / Malibu NightsPrice: 1,190.-.Size Chartอก 50”ยาว 30”.เสื้อเชิ้ตใส่สบาย ผ้าเทคนิคพิเศษที่ใส่สบายไม่ร้อน แต่ไม่บางจนเกินไป ได้ inspire มาจากเสื้อที่เวลาใส่ไปทะเล หรือ พวกเสื้อ Hawaii แต่มาปรับให้เป็นสีเรียบๆ เล่นดีเทลกระดุมมุกเม็ดสุดท้ายเป็นสีแดง มีกระเป๋าหน้าอก.หรือจะใส่เป็นเชิ้ตออกงานก็ได้เหมือนกันนะ ด้วยสีที่เรียบ และผ้าที่มีรายละเอียดดีไซน์ที่แปลกใหม่ ใส่ได้ทุกโอกาส",
+      "price": 49,
+      "currency": "THB",
+      "category": "Fashion",
+      "subCategory": "Unisex's Fashion>Tops",
+      "stock": 0,
+      "originalPrice": 1190,
+      "certified": false,
+      "attributes": {
+        "color": [
+          "S.Monica Sunrise",
+          "Malibu Nights"
+        ]
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0743/6648/4776/files/image_1691667997944667045b5794980t1210f50d.png?v=1775363747",
+          "alt": "Hotel California Shirt",
+          "width": 1500,
+          "height": 1500
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0743/6648/4776/files/image_16916680048062068436c6c1425t1210f514.png?v=1775363747",
+          "alt": "Hotel California Shirt",
+          "width": 1500,
+          "height": 1500
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0743/6648/4776/files/image_16916680154996053146c6c1518t1210f51f.png?v=1775363747",
+          "alt": "Hotel California Shirt",
+          "width": 1500,
+          "height": 1500
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0743/6648/4776/files/image_1691668123727245407b5795883t1210f58b.png?v=1775363748",
+          "alt": "Hotel California Shirt",
+          "width": 1736,
+          "height": 1764
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0743/6648/4776/files/image_16916681262101545986c6c2249t1210f58e.png?v=1775363748",
+          "alt": "Hotel California Shirt",
+          "width": 1736,
+          "height": 1764
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0743/6648/4776/files/image_1691668131744143569b5795932t1210f593.png?v=1775363747",
+          "alt": "Hotel California Shirt",
+          "width": 1736,
+          "height": 1764
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0743/6648/4776/files/image_1691668133000728015b5795939t1210f595.png?v=1775363747",
+          "alt": "Hotel California Shirt",
+          "width": 1736,
+          "height": 1764
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0743/6648/4776/files/image_1691668223454569138b5786285t1210f5ef.png?v=1775363747",
+          "alt": "Hotel California Shirt",
+          "width": 1500,
+          "height": 1500
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0743/6648/4776/files/image_16916682218926661226c6c2959t1210f5ed.png?v=1775363747",
+          "alt": "Hotel California Shirt",
+          "width": 1500,
+          "height": 1500
+        }
+      ],
+      "weight": null,
+      "weightUnit": "kilograms",
+      "sku": null,
+      "url": "https://alinda-decor.myshopify.com/products/hotel-california-shirt",
+      "availableForSale": false,
+      "tags": [],
+      "source": "shopify-alinda-decor",
+      "createdAt": "2026-05-13T23:39:09.998Z"
+    },
+    {
+      "id": "SHOP-10211109765416",
+      "vendorId": "Moody nebulas",
+      "vendorName": "Moody nebulas",
+      "name": "Sociable Cap San Fran Sky",
+      "description": "New Color AssemblyColor: San Fran SkyPrice: 790.-",
+      "price": 30,
+      "currency": "THB",
+      "category": "Fashion",
+      "subCategory": "Default Title",
+      "stock": 0,
+      "originalPrice": 790,
+      "certified": false,
+      "attributes": {
+        "title": "Default Title"
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0743/6648/4776/files/image_16916683914007798526c6b9237t1210f697.png?v=1775363746",
+          "alt": "Sociable Cap San Fran Sky",
+          "width": 1736,
+          "height": 1764
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0743/6648/4776/files/image_16916683928329305636c6b9239t1210f698.png?v=1775363746",
+          "alt": "Sociable Cap San Fran Sky",
+          "width": 1736,
+          "height": 1764
+        }
+      ],
+      "weight": null,
+      "weightUnit": "kilograms",
+      "sku": null,
+      "url": "https://alinda-decor.myshopify.com/products/sociable-cap-san-fran-sky",
+      "availableForSale": false,
+      "tags": [],
+      "source": "shopify-alinda-decor",
+      "createdAt": "2026-05-13T23:39:09.998Z"
+    },
+    {
+      "id": "SHOP-10211109732648",
+      "vendorId": "Moody nebulas",
+      "vendorName": "Moody nebulas",
+      "name": "Riddle Bag Size L Mauve Blooming",
+      "description": "Mauve Blooming Riddle Bag Size LPrice: 990.-",
+      "price": 49,
+      "currency": "THB",
+      "category": "Fashion",
+      "subCategory": "Default Title",
+      "stock": 0,
+      "originalPrice": 990,
+      "certified": false,
+      "attributes": {
+        "title": "Default Title"
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0743/6648/4776/files/image_16916685854388512566c6a2108t1210f759.png?v=1775363745",
+          "alt": "Riddle Bag Size L Mauve Blooming",
+          "width": 1736,
+          "height": 1764
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0743/6648/4776/files/image_1691668587190175595b5797195t1210f75b_eaa4fbb4-0caf-48d4-9f76-a563c0949c04.png?v=1775363745",
+          "alt": "Riddle Bag Size L Mauve Blooming",
+          "width": 1736,
+          "height": 1764
+        }
+      ],
+      "weight": null,
+      "weightUnit": "kilograms",
+      "sku": null,
+      "url": "https://alinda-decor.myshopify.com/products/riddle-bag-size-l-mauve-blooming",
+      "availableForSale": false,
+      "tags": [],
+      "source": "shopify-alinda-decor",
+      "createdAt": "2026-05-13T23:39:09.998Z"
+    },
+    {
+      "id": "SHOP-10211109667112",
+      "vendorId": "Moody nebulas",
+      "vendorName": "Moody nebulas",
+      "name": "Riddle Bag Size L Bagel",
+      "description": "Riddle Bag Size LColor: BagelPrice: 990.-",
+      "price": 49,
+      "currency": "THB",
+      "category": "Bags & Accessories",
+      "subCategory": "Default Title",
+      "stock": 0,
+      "originalPrice": 990,
+      "certified": false,
+      "attributes": {
+        "title": "Default Title"
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0743/6648/4776/files/image_16916687452594683066c6c4335t1210f7f9.png?v=1775363744",
+          "alt": "Riddle Bag Size L Bagel",
+          "width": 1416,
+          "height": 1216
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0743/6648/4776/files/image_1691668746833159404b5787703t1210f7fa.png?v=1775363744",
+          "alt": "Riddle Bag Size L Bagel",
+          "width": 1736,
+          "height": 1764
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0743/6648/4776/files/image_1691668748626870942b5787709t1210f7fc.png?v=1775363744",
+          "alt": "Riddle Bag Size L Bagel",
+          "width": 1736,
+          "height": 1764
+        }
+      ],
+      "weight": null,
+      "weightUnit": "kilograms",
+      "sku": null,
+      "url": "https://alinda-decor.myshopify.com/products/riddle-bag-size-l-bagel",
+      "availableForSale": false,
+      "tags": [],
+      "source": "shopify-alinda-decor",
+      "createdAt": "2026-05-13T23:39:09.998Z"
+    }
+  ]
+}
